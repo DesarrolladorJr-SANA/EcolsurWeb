@@ -17,11 +17,48 @@
     const tl = $('#tl'); tl.addEventListener('scroll', () => { $('#tp').style.width = (12 + 88 * tl.scrollLeft / Math.max(1, tl.scrollWidth - tl.clientWidth)) + '%' }, { passive: true });
     // servicios
     const SV = [
-        ['Residuos peligrosos', 'Industriales, líquidos y sólidos', 'h3', 'Recolección, transporte, acopio y envío a disposición final con unidades especializadas, de forma segura, eficiente y conforme a la normativa vigente.', ['Recolección', 'Transporte', 'Acopio', 'Disposición final']],
-        ['Manejo especial y sólidos', 'Recolección industrial', 'h4', 'Recolección especializada a la industria con cajas secas, pipas y góndolas para cada tipo de cliente y residuo.', ['Cajas secas', 'Pipas', 'Góndolas']],
-        ['Aceite usado', 'Recolección con pipa', 'h5', 'Recolección y manejo responsable de aceite usado para industria, estaciones de servicio y talleres.', ['Pipas', 'Estaciones de servicio', 'Industria']],
-        ['Tratamiento de aguas', 'PTAR y aguas oleosas', 'ptar', 'Tratamiento de aguas oleosas, arranque, estabilización y mantenimiento de plantas de tratamiento de aguas residuales, y limpiezas ecológicas.', ['Aguas oleosas', 'Mantenimiento PTAR', 'Trabajos especiales']],
-        ['Consultoría ambiental', 'Trámites y cumplimiento', 'h1', 'Estudios y diagnósticos ambientales, licencias, COA, permisos SEMARNAT, trámites PROFEPA, planes de manejo, capacitación y auditorías.', ['COA', 'SEMARNAT', 'PROFEPA', 'Planes de manejo', 'Auditorías']]];
+
+        [
+            'Residuos peligrosos',
+            'Industriales, líquidos y sólidos',
+            'h3',
+            'Recolección, transporte, acopio y envío a disposición final con unidades especializadas, de forma segura, eficiente y conforme a la normativa vigente.',
+            ['Recolección', 'Transporte', 'Acopio', 'Disposición final']
+        ],
+
+        [
+            'Manejo especial',
+            'Electrónicos, chatarra y residuos industriales',
+            'h4',
+            'Recolección especializada de residuos industriales, incluidos electrónicos y chatarra, mediante unidades adecuadas para cada tipo de material.',
+            ['Electrónicos', 'Chatarra', 'Cajas secas', 'Góndolas']
+        ],
+
+        [
+            'Aceite usado',
+            'Recolección con pipa',
+            'h5',
+            'Recolección y manejo responsable de aceite usado para industria, estaciones de servicio y talleres mediante pipas especializadas.',
+            ['Pipas especializadas', 'Estaciones de servicio', 'Industria']
+        ],
+
+        [
+            'Tratamiento de aguas',
+            'Aguas contaminadas y PTAR',
+            'ptar',
+            'Tratamiento de aguas contaminadas, arranque, estabilización y mantenimiento de plantas de tratamiento de aguas residuales y limpiezas ecológicas.',
+            ['Aguas contaminadas', 'Mantenimiento PTAR', 'Trabajos especiales']
+        ],
+
+        [
+            'Consultoría ambiental',
+            'Trámites y cumplimiento',
+            'h1',
+            'Estudios y diagnósticos ambientales, licencias, COA, permisos SEMARNAT, trámites PROFEPA, planes de manejo, capacitación y auditorías.',
+            ['COA', 'SEMARNAT', 'PROFEPA', 'Planes de manejo', 'Auditorías']
+        ]
+
+    ];
     const PN = $('#pns');
     SV.forEach((s, i) => { const d = document.createElement('div'); d.className = 'pn'; d.tabIndex = 0; d.setAttribute('role', 'button'); d.style.backgroundImage = `linear-gradient(transparent 25%,rgba(7,31,74,.88)),url(${B}${s[2]}.jpg)`; d.innerHTML = `<span>0${i + 1}</span><h3>${s[0]}</h3><div class="b"><small>${s[1]}</small><p>${s[3]}</p><ul>${s[4].map(x => '<li>' + x + '</li>').join('')}</ul></div>`; d.onclick = d.onfocus = () => $$('.pn', PN).forEach(p => p.classList.toggle('on', p == d)); PN.append(d) });
     PN.firstChild.classList.add('on');
@@ -30,8 +67,9 @@
     // COTIZADOR ECOLSUR
 
     const ET = {
+
         p: [
-            'Peligroso',
+            'Residuos peligrosos',
             'Residuos peligrosos',
             [
                 'Manifiesto de entrega, transporte y recepción',
@@ -39,6 +77,7 @@
                 'Plan de manejo y bitácora'
             ]
         ],
+
         m: [
             'Manejo especial',
             'Residuos de manejo especial',
@@ -48,6 +87,7 @@
                 'Manifiesto de transporte'
             ]
         ],
+
         a: [
             'Aceite usado',
             'Aceite usado',
@@ -57,8 +97,9 @@
                 'Recipientes etiquetados'
             ]
         ],
+
         w: [
-            'Aguas oleosas',
+            'Aguas contaminadas',
             'Tratamiento de aguas',
             [
                 'Caracterización de laboratorio',
@@ -66,15 +107,21 @@
                 'Autorización para su disposición'
             ]
         ]
+
     };
 
 
     // Unidades sugeridas según el servicio
     const VEHICULOS = {
+
         p: ['Camión especializado', 'truck'],
+
         m: ['Camión de góndola', 'dump-truck'],
-        a: ['Camión para tambores de aceite', 'truck-cargo-container'],
+
+        a: ['Pipa especializada', 'tanker-truck'],
+
         w: ['Pipa especializada', 'tanker-truck']
+
     };
 
     const IC = {
@@ -250,17 +297,214 @@
         });
     }
 
+    // =====================================================
+    // MAPA REAL DE LA PENÍNSULA DE YUCATÁN
+    // Límites estatales obtenidos del servicio GeoJSON INEGI
+    // =====================================================
 
+    const mapa = $('#mp');
 
+    const estados = [
+        {
+            clave: '04',
+            clase: 'cam',
+            nombre: 'CAMPECHE',
+            color: '#2879b9',
+            etiqueta: [-90.4, 19.2]
+        },
+        {
+            clave: '31',
+            clase: 'yuc',
+            nombre: 'YUCATÁN',
+            color: '#3c98e4',
+            etiqueta: [-89.0, 20.8]
+        },
+        {
+            clave: '23',
+            clase: 'qr',
+            nombre: 'QUINTANA ROO',
+            color: '#16569a',
+            etiqueta: [-87.4, 19.5]
+        }
+    ];
 
-    // mapa orbital: distancia y rumbo reales desde la planta
-    const P = [['Mérida', 89.62, 20.97, 'yuc', 1], ['Progreso', 89.66, 21.28, 'yuc'], ['Valladolid', 88.2, 20.69, 'yuc'], ['Campeche', 90.53, 19.85, 'cam'], ['Cd. del Carmen', 91.83, 18.65, 'cam'], ['Cancún', 86.85, 21.16, 'qr'], ['Playa del Carmen', 87.07, 20.63, 'qr'], ['Chetumal', 88.3, 18.5, 'qr']], H = P[0], K = .55;
-    const pos = p => [260 + (H[1] - p[1]) * Math.cos(21 * Math.PI / 180) * 111 * K, 220 - (p[2] - H[2]) * 111 * K];
-    let m = [100, 200, 300].map(r => `<circle class="ring" cx="260" cy="220" r="${r * K}"/><text x="${260 + r * K + 4}" y="216" style="opacity:.5">${r} km</text>`).join('') + '<line class="sw" x1="260" y1="220" x2="260" y2="30"/>';
-    P.slice(1).forEach(p => { const [x, y] = pos(p); m += `<path class="g ${p[3]}" d="M260 220 Q${(260 + x) / 2 + 8} ${(220 + y) / 2 - 18} ${x} ${y}"/>` });
-    P.forEach(p => { const [x, y] = pos(p); m += `<g class="g ${p[3]}">${p[4] ? '<circle class="pu" cx="260" cy="220" r="9"/>' : ''}<circle class="d" cx="${x}" cy="${y}" r="${p[4] ? 9 : 5}"/><text class="${p[4] ? 'h' : ''}" x="${x + 12}" y="${y + 4}">${p[0]}${p[4] ? ' · Planta' : ''}</text></g>` });
-    $('#mp').innerHTML = m;
-    $$('#rg button').forEach(b => b.onclick = () => { $$('#rg button').forEach(x => x.classList.toggle('on', x == b)); $$('#mp .g').forEach(g => g.classList.toggle('dim', b.dataset.r != 'all' && !g.classList.contains(b.dataset.r) && !g.querySelector('.h'))) });
+    const urlINEGI = clave =>
+        `https://gaia.inegi.org.mx/wscatgeo/v2/geo/mgee/${clave}`;
+
+    function proyectar(lon, lat) {
+        const x = lon * Math.PI / 180;
+        const rad = Math.max(-85, Math.min(85, lat)) * Math.PI / 180;
+        const y = Math.log(Math.tan(Math.PI / 4 + rad / 2));
+        return [x, y];
+    }
+
+    function obtenerAnillos(geometry) {
+        if (geometry.type === 'Polygon') {
+            return geometry.coordinates;
+        }
+
+        if (geometry.type === 'MultiPolygon') {
+            return geometry.coordinates.flat();
+        }
+
+        return [];
+    }
+
+    function crearRuta(anillos, transformar) {
+        return anillos.map(anillo => {
+            return anillo.map((coordenada, i) => {
+                const [x, y] = transformar(...coordenada);
+                return `${i === 0 ? 'M' : 'L'}${x.toFixed(2)},${y.toFixed(2)}`;
+            }).join(' ') + ' Z';
+        }).join(' ');
+    }
+
+    async function dibujarPeninsula() {
+        try {
+            const resultados = await Promise.all(
+                estados.map(async estado => {
+                    const respuesta = await fetch(urlINEGI(estado.clave));
+
+                    if (!respuesta.ok) {
+                        throw new Error(`No se pudo cargar ${estado.nombre}`);
+                    }
+
+                    const datos = await respuesta.json();
+                    const features = datos.features || datos.data || [];
+
+                    if (!features.length) {
+                        throw new Error(`No hay geometría para ${estado.nombre}`);
+                    }
+
+                    return { ...estado, features };
+                })
+            );
+
+            // Reunir todos los anillos para calcular el encuadre
+            const geometrías = resultados.flatMap(estado =>
+                estado.features.flatMap(feature =>
+                    obtenerAnillos(feature.geometry)
+                )
+            );
+
+            const puntos = geometrías.flatMap(anillo =>
+                anillo.map(([lon, lat]) => proyectar(lon, lat))
+            );
+
+            const xs = puntos.map(p => p[0]);
+            const ys = puntos.map(p => p[1]);
+
+            const minX = Math.min(...xs);
+            const maxX = Math.max(...xs);
+            const minY = Math.min(...ys);
+            const maxY = Math.max(...ys);
+
+            const ancho = 520;
+            const alto = 440;
+            const margen = 28;
+
+            const escala = Math.min(
+                (ancho - margen * 2) / (maxX - minX),
+                (alto - margen * 2) / (maxY - minY)
+            );
+
+            const dibujoAncho = (maxX - minX) * escala;
+            const dibujoAlto = (maxY - minY) * escala;
+
+            const offsetX = (ancho - dibujoAncho) / 2;
+            const offsetY = (alto - dibujoAlto) / 2;
+
+            function transformar(lon, lat) {
+                const [x, y] = proyectar(lon, lat);
+
+                return [
+                    offsetX + (x - minX) * escala,
+                    alto - offsetY - (y - minY) * escala
+                ];
+            }
+
+            let contenido = '';
+
+            resultados.forEach(estado => {
+                let rutas = '';
+
+                estado.features.forEach(feature => {
+                    const anillos = obtenerAnillos(feature.geometry);
+                    rutas += crearRuta(anillos, transformar);
+                });
+
+                contenido += `
+                <g class="g ${estado.clase}">
+                    <path class="state-area"
+                        d="${rutas}"
+                        fill="${estado.color}" />
+
+                    <text class="state-label"
+                        x="${transformar(...estado.etiqueta)[0]}"
+                        y="${transformar(...estado.etiqueta)[1]}">
+                        ${estado.nombre}
+                    </text>
+                </g>
+            `;
+            });
+
+            // Ubicación aproximada de la matriz en Umán, Yucatán
+            const uman = transformar(-89.75, 20.88);
+
+            contenido += `
+            <g class="g yuc h">
+                <circle class="matrix-pulse"
+                    cx="${uman[0]}" cy="${uman[1]}" r="12" />
+
+                <circle class="matrix-point"
+                    cx="${uman[0]}" cy="${uman[1]}" r="5" />
+
+                <text class="matrix-label"
+                    x="${uman[0] + 10}" y="${uman[1] - 5}">
+                    UMÁN
+                </text>
+
+                <text class="matrix-subtitle"
+                    x="${uman[0] + 10}" y="${uman[1] + 9}">
+                    MATRIZ ECOLSUR
+                </text>
+            </g>
+        `;
+
+            mapa.innerHTML = contenido;
+
+            // Filtros de cobertura
+            $$('#rg button').forEach(button => {
+                button.onclick = () => {
+                    $$('#rg button').forEach(b =>
+                        b.classList.toggle('on', b === button)
+                    );
+
+                    const seleccionado = button.dataset.r;
+
+                    $$('#mp .g').forEach(grupo => {
+                        grupo.classList.toggle(
+                            'dim',
+                            seleccionado !== 'all' &&
+                            !grupo.classList.contains(seleccionado) &&
+                            !grupo.classList.contains('h')
+                        );
+                    });
+                };
+            });
+
+        } catch (error) {
+            console.error('Error al cargar el mapa del INEGI:', error);
+            mapa.innerHTML = `
+            <text x="260" y="210" text-anchor="middle">
+                No fue posible cargar el mapa geográfico
+            </text>
+        `;
+        }
+    }
+
+    dibujarPeninsula();
+
     // ciclo
     const R = [['Recolección', 'Retiramos tus residuos en tus instalaciones con unidades autorizadas, cumpliendo la normativa ambiental.'], ['Transporte', 'Flota especializada y autorizada para residuos peligrosos y no peligrosos, con rutas optimizadas.'], ['Tratamiento', 'Procesos físicos, químicos y biológicos para reducir riesgos e impacto ambiental.'], ['Disposición final', 'Disposición directa en nuestras instalaciones autorizadas, con manifiestos y trazabilidad.']], ST = $('#sts'), PH = $$('#ph img'); let r = 0, rt;
     R.forEach((s, i) => { const b = document.createElement('button'); b.className = 'st'; b.innerHTML = `<b><em>0${i + 1}</em>${s[0]}</b><p>${s[1]}</p>`; b.onclick = () => { ring(i); clearInterval(rt) }; ST.append(b) });
@@ -269,12 +513,16 @@
     // camión que se carga
 
     const CG = [
+
         ['Aceite usado', 'barrel', '#2677cf'],
+
         ['Residuos peligrosos', 'biohazard', '#071F4A'],
-        ['Aguas oleosas', 'water', '#0B3A85'],
-        ['Manejo especial', 'package-variant-closed', '#1c5fb8'],
-        ['Electrónicos', 'chip', '#0f4aa0'],
-        ['Chatarra', 'cog', '#3C98E4']
+
+        ['Aguas contaminadas', 'water', '#0B3A85'],
+
+        ['Manejo especial: electrónicos y chatarra',
+            'package-variant-closed', '#1c5fb8']
+
     ];
     const cg = $('#cargo'), sg = $('.cg-s', cg), tk = $('#ctk'), sk = $('#stk'), cl = $('#cgl'); let rid = 0;
     CG.forEach(i => { const li = document.createElement('li'); li.innerHTML = `<i class="mdi mdi-${i[1]}"></i>${i[0]}<i class="mdi mdi-check-circle ck"></i>`; cl.append(li) });

@@ -494,12 +494,24 @@ h2 {
     gap: 14px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding-bottom: 22px;
-    scrollbar-width: none;
+    padding: 0 0 22px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--blue) var(--mist);
 }
 
     .tl::-webkit-scrollbar {
-        display: none;
+        display: block;
+        height: 8px;
+    }
+
+    .tl::-webkit-scrollbar-track {
+        background: var(--mist);
+        border-radius: 99px;
+    }
+
+    .tl::-webkit-scrollbar-thumb {
+        background: var(--blue);
+        border-radius: 99px;
     }
 
     .tl div {
@@ -2280,5 +2292,223 @@ footer {
 
     .cert-card {
         transition: none;
+    }
+}
+
+
+/* CERTIFICACIONES Y RESPALDO DOCUMENTAL */
+
+.cert-list {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0 10px;
+    padding-left: 20px;
+    color: #e7f1fc;
+}
+
+    .cert-list li {
+        line-height: 1.5;
+    }
+
+    .cert-list strong {
+        color: #fff;
+    }
+
+.cert-banner .cert-note {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #c6d8ee;
+}
+
+/* ETIQUETA DE MATRIZ EN EL RADAR */
+
+.map-caption {
+    margin: 0;
+    padding: 0 14px 14px;
+    color: #dceafa;
+    text-align: center;
+    font-size: 14px;
+}
+
+    .map-caption strong {
+        color: #fff;
+    }
+
+
+/* =====================================================
+   MAPA GEOGRÁFICO PENÍNSULA DE YUCATÁN
+   ===================================================== */
+
+/* Silueta exterior */
+.orb .peninsula-outline {
+    fill: #102f60;
+    stroke: #a8d7ff;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+/* Estados */
+.orb .state-area {
+    stroke: #d7eaff;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    transition: fill .3s, opacity .3s;
+}
+
+.orb .cam .state-area {
+    fill: #2879b9;
+}
+
+.orb .yuc .state-area {
+    fill: #3c98e4;
+}
+
+.orb .qr .state-area {
+    fill: #16569a;
+}
+
+/* Nombres de los estados */
+.orb .state-label {
+    fill: #fff;
+    font: 800 11px Sora, sans-serif;
+    text-anchor: middle;
+    letter-spacing: .5px;
+    pointer-events: none;
+}
+
+/* Matriz Umán */
+.orb .matrix-point {
+    fill: #ffd66b;
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.orb .matrix-pulse {
+    fill: none;
+    stroke: #ffd66b;
+    stroke-width: 2;
+    animation: matrixPulse 2s infinite;
+}
+
+.orb .matrix-label {
+    fill: #fff;
+    font: 800 12px Sora, sans-serif;
+}
+
+.orb .matrix-subtitle {
+    fill: #ffd66b;
+    font: 700 9px 'DM Sans', sans-serif;
+}
+
+/* Indicador norte */
+.orb .north-indicator {
+    fill: #fff;
+    font: 800 13px Sora, sans-serif;
+    text-anchor: middle;
+}
+
+/* Animación de matriz */
+@keyframes matrixPulse {
+    0% {
+        opacity: 1;
+        transform: scale(.8);
+        transform-origin: 263px 187px;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.8);
+        transform-origin: 263px 187px;
+    }
+}
+
+/* Atenuación de estados no seleccionados */
+.orb .g.dim {
+    opacity: .13;
+}
+
+/* Adaptación móvil */
+@media(max-width:600px) {
+
+    .orb {
+        padding: 8px;
+        border-radius: 20px;
+    }
+
+        .orb .state-label {
+            font-size: 10px;
+        }
+
+        .orb .matrix-label {
+            font-size: 11px;
+        }
+}
+
+
+/* MAPA GEOGRÁFICO REAL DE LA PENÍNSULA */
+
+.orb .state-area {
+    stroke: #d7eaff;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    fill-opacity: .92;
+    vector-effect: non-scaling-stroke;
+    animation: none;
+}
+
+.orb .state-label {
+    fill: #fff;
+    font: 800 10px Sora, sans-serif;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: #12345a;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.orb .matrix-point {
+    fill: #ffd66b;
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.orb .matrix-pulse {
+    fill: none;
+    stroke: #ffd66b;
+    stroke-width: 2;
+    animation: matrixPulse 2s infinite;
+}
+
+.orb .matrix-label {
+    fill: #fff;
+    font: 800 11px Sora, sans-serif;
+}
+
+.orb .matrix-subtitle {
+    fill: #ffd66b;
+    font: 700 8px 'DM Sans', sans-serif;
+}
+
+.orb .g {
+    transition: opacity .3s;
+}
+
+    .orb .g.dim {
+        opacity: .13;
+    }
+
+@keyframes matrixPulse {
+    0% {
+        opacity: 1;
+        transform: scale(.8);
+        transform-origin: center;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.8);
+        transform-origin: center;
     }
 }

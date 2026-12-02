@@ -172,6 +172,10 @@
     <Content Include="Content\img\curso-trabajoalturas\trabajo-alturas-4.JPG" />
     <Content Include="Content\img\curso-trabajoalturas\trabajo-alturas-5.JPG" />
     <Content Include="Content\img\curso-trabajoalturas\trabajo-alturas-6.JPG" />
+    <Content Include="Content\img\cursos\cargas-manuales.jpg" />
+    <Content Include="Content\img\cursos\curso-hiab.jpg" />
+    <Content Include="Content\img\cursos\proteccion-respiratoria.jpg" />
+    <Content Include="Content\img\cursos\trabajo-alturas.jpg" />
     <Content Include="Content\img\h1.jpg" />
     <Content Include="Content\img\h2.jpg" />
     <Content Include="Content\img\h3.jpg" />
